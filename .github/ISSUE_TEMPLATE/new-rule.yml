@@ -1,0 +1,31 @@
+name: New rule
+description: Propose a new standard rule
+labels: ["rule"]
+body:
+  - type: input
+    id: rule_id
+    attributes:
+      label: Proposed Rule ID
+      placeholder: A11Y-0xx
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [MUST, SHOULD, MAY, MUST NOT]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      placeholder: WCAG-2.2, NN/g, …
+    validations:
+      required: true
+  - type: textarea
+    id: requirement
+    attributes:
+      label: Requirement
+    validations:
+      required: true

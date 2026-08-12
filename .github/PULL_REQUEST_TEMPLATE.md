@@ -1,13 +1,24 @@
 ## Summary
 
-## Rule IDs touched
+## Rule ID(s)
 
-## Checklists run
+## Severity
 
-- [ ] UX
-- [ ] UI
-- [ ] Accessibility
-- [ ] Responsive
-- [ ] Design-to-code
+## Source
 
-## Exceptions / waivers
+## Reason
+
+## Affected domains
+
+## Breaking change?
+
+- [ ] No
+- [ ] Yes — changelog + migration noted
+
+## Checklist
+
+- [ ] Documentation / rule file
+- [ ] Traceability (`compliance/`)
+- [ ] Schema still valid (`npm run validate`)
+- [ ] Changelog
+- [ ] Tests / validation notes

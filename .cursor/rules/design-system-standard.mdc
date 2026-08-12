@@ -1,14 +1,13 @@
 ---
-description: Enforce design-system-standard UX/UI/a11y rules
+description: Enforce design-system-standard v0.2 rule IDs
 alwaysApply: true
 ---
 
 When designing or implementing UI:
 
-1. Follow `AGENTS.md` as the work contract.
-2. Prefer tokens and existing components over one-offs.
-3. MUST: visible focus, accessible names, persistent labels, contrast AA, not color-only.
-4. Include empty/loading/error/success states for data views.
-5. Respect `prefers-reduced-motion`.
-6. Cite rule IDs in compliance summaries.
-7. Do not treat screenshots as a substitute for tokens + this standard.
+1. Follow `AGENTS.md` and cite rule IDs from `rules/`.
+2. Prefer tokens and existing components (DS-001, UI-003, UI-005).
+3. MUST: A11Y-001 name, A11Y-006 focus, UX-007 labels, UI-004 not color-only, A11Y-008 contrast.
+4. Cover states in `states/`; touch/keyboard via `interaction/`.
+5. Return `ai/compliance-format.md` on reviews.
+6. Never treat screenshots as a substitute for tokens + rules.

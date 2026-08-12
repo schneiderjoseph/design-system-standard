@@ -1,0 +1,23 @@
+name: Rule change
+description: Change or deprecate an existing rule
+labels: ["rule"]
+body:
+  - type: input
+    id: rule_id
+    attributes:
+      label: Rule ID
+    validations:
+      required: true
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Change type
+      options: [clarify, severity, deprecate, supersede, remove]
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+    validations:
+      required: true

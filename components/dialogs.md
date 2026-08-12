@@ -1,18 +1,5 @@
-# Dialogs / modals
+# Dialogs
 
-### CMP-DLG-001 — Dialog accessibility pattern
+Canonical rules:
 
-| | |
-|---|---|
-| **Severity** | `MUST` |
-| **Category** | Dialogs |
-| **Source** | APG Dialog (Modal) |
-
-**Requirement:** Modal dialogs MUST: label the dialog, trap focus, close on Escape, restore focus, and inert background content.
-
-**Bad:** Div overlay, focus escapes to page, no Escape.
-
-**Good:** APG-compliant dialog component.
-
-**Validation:**
-- Keyboard + SR smoke test
+- [CMP-005](../rules/components/CMP-005.md)

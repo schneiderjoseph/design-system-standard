@@ -1,0 +1,11 @@
+{
+  "name": "design-system-standard",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-rules.mjs && node scripts/validate-links.mjs",
+    "validate:rules": "node scripts/validate-rules.mjs",
+    "validate:links": "node scripts/validate-links.mjs"
+  }
+}

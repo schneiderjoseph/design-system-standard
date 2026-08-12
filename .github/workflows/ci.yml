@@ -6,16 +6,19 @@ on:
   pull_request:
 
 jobs:
-  integrity:
+  validate:
+    name: Validate rules · links · integrity
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Required files
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Integrity files
         run: |
-          test -f README.md
+          test -f VERSION
+          test -f schema/rule.schema.json
+          test -f rules/README.md
+          test -f compliance/TRACEABILITY.md
           test -f AGENTS.md
-          test -f PRINCIPLES.md
-          test -f REFERENCE-SOURCES.md
-          test -f accessibility/wcag-2.2.md
-          test -f design-system/tokens.md
-          test -f checklists/design-to-code-review.md
+      - run: npm run validate

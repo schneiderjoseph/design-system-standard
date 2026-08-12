@@ -1,87 +1,66 @@
 # design-system-standard
 
-**UX / UI / accessibility / design-system rules** for humans and AI coding agents.
+**v0.2.0** — Operational UX / UI / accessibility / design-system standard for humans and AI agents.
 
-This is the specialized companion to [`production-app-standard`](https://github.com/schneiderjoseph/production-app-standard):
-
-```text
-production-app-standard     → how to build production software
-design-system-standard      → how to design & implement quality interfaces
-```
-
-Repo: https://github.com/schneiderjoseph/design-system-standard
+Companion to [`production-app-standard`](https://github.com/schneiderjoseph/production-app-standard).
 
 ```text
-production-app-standard
-        │
-        └── UX/UI compliance
-               │
-               ▼
-       design-system-standard
-               │
-       ┌───────┼────────┐
-       ▼       ▼        ▼
-      W3C     NN/g   Proven DS refs
+REFERENCE → PRINCIPLE → RULE → SCHEMA → CHECKLIST → VALIDATION → AI REVIEW → PENPOT → IMPLEMENTATION → CI
 ```
 
-## What this is
+There is no single “OWASP for design”. This repo is an **operational standard** derived from WCAG/ARIA, UX research, and proven design systems — not an international norms body.
 
-- **Policy** — MUST / SHOULD / MAY / MUST NOT rules agents can apply
-- **References** — authoritative sources (not a copy-paste of them)
-- **Checklists** — design review, a11y, handoff
-- **Design system spine** — tokens, naming, components, versioning
-- **Penpot-ready** — visual DS lives in Penpot; **Git holds tokens + rules as source of truth**
+## Pillars (v0.2)
+
+1. **Rules** — `rules/**` with stable IDs + YAML frontmatter  
+2. **Traceability** — `compliance/`  
+3. **Accessibility** — WCAG-mapped MUST rules  
+4. **Tokens / components** — `design-system/` + DS-* rules  
+5. **AI enforcement** — `AGENTS.md` + `ai/`  
+6. **Automated validation** — `schema/` + `npm run validate` + CI  
 
 ## Quick start
 
-1. Read [`AGENTS.md`](AGENTS.md)
-2. Read [`PRINCIPLES.md`](PRINCIPLES.md) + [`REFERENCE-SOURCES.md`](REFERENCE-SOURCES.md)
-3. Use domain folders (`ux/`, `ui/`, `accessibility/`, `components/`, …)
-4. Before handoff: [`checklists/design-to-code-review.md`](checklists/design-to-code-review.md)
+```bash
+npm run validate
+```
 
-## Severity
-
-| Tag | Meaning |
-|---|---|
-| **MUST** | Non-compliant UI cannot ship as conforming |
-| **SHOULD** | Strong default; exception needs rationale |
-| **MAY** | Optional |
-| **MUST NOT** | Forbidden unless exceptional documented waiver |
+1. [`AGENTS.md`](AGENTS.md)  
+2. [`rules/README.md`](rules/README.md)  
+3. [`compliance/TRACEABILITY.md`](compliance/TRACEABILITY.md)  
+4. [`REFERENCE-SOURCES.md`](REFERENCE-SOURCES.md)  
 
 ## Map
 
 ```text
-design-system-standard/
-├── PRINCIPLES.md
-├── REFERENCE-SOURCES.md      # “OWASP stack” for design
-├── AGENTS.md
-├── principles/
-├── ux/
-├── ui/
-├── accessibility/
-├── components/
-├── responsive/
-├── design-system/            # tokens, naming, versioning
-├── content/                  # UX writing
-├── motion/
-├── penpot/                   # tool workflow (not the visual files)
-├── ai/
-├── references/
-└── checklists/
+rules/            machine-readable rule registry
+schema/           JSON Schema (rule, token, waiver, …)
+compliance/       requirements, traceability, coverage, waivers
+platforms/        web · mobile · tablet · desktop
+interaction/      mouse · keyboard · touch · …
+states/           loading · empty · error · offline · …
+data-display/     tables · currency · dates · …
+localization/     i18n · rtl · …
+anti-patterns/    what AI/humans must avoid
+ai/               review protocol + compliance format
+health/           maturity / scoring rubric
+decisions/        ADRs
 ```
 
-## Relationship to Penpot
+## Severity
+
+`MUST` · `SHOULD` · `MAY` · `MUST NOT`
+
+## Versioning
+
+See [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md).
 
 ```text
-        GITHUB (tokens + rules)
-              │
-   ┌──────────┴──────────┐
-   ▼                     ▼
-Penpot (visual DS)    App code (React/etc.)
+standard_version: 0.2.0
+rule_schema_version: 1
+token_schema_version: 1
 ```
-
-Penpot is the collaborative visual surface. This repo is the **enforceable** standard. See [`penpot/WORKFLOW.md`](penpot/WORKFLOW.md).
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT — [`LICENSE`](LICENSE).

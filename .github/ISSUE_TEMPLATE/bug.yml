@@ -1,0 +1,14 @@
+name: Standard bug
+description: Incorrect/conflicting guidance
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What’s wrong?
+    validations:
+      required: true
+  - type: input
+    id: rule_id
+    attributes:
+      label: Related Rule ID (if any)
